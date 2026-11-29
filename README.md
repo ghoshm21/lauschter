@@ -1,6 +1,6 @@
 # Lauschter – Audiobook Player
 
-**Lauschter** (Luxembourgish for *listen*) is a simple, offline audiobook and radio-drama player for Android. It's made for digital audio players like the **FiiO M11S**, and should work on most Android phones too.
+**Lauschter** (Luxembourgish for *listen*) is a simple, offline audiobook and radio-drama player for Android. It's made for digital audio players like the **FiiO M11S**, and works on modern Android phones and tablets too (up to Android 16).
 
 Point it at a folder of audiobooks. It shows your categories and stories with their covers, remembers exactly where you stopped in every story, and keeps playing with the screen off.
 
@@ -31,15 +31,19 @@ Point it at a folder of audiobooks. It shows your categories and stories with th
 
 ## Download and install
 
-1. Download the APK: **[Lauschter-0.4.0.apk](https://github.com/ghoshm21/lauschter/raw/main/apk/Lauschter-0.4.0.apk)** (it's also in the [`apk`](apk) folder of this repository and under [Releases](https://github.com/ghoshm21/lauschter/releases)).
+1. Download the APK: **[Lauschter-0.5.0.apk](https://github.com/ghoshm21/lauschter/raw/main/apk/Lauschter-0.5.0.apk)** (it's also in the [`apk`](apk) folder of this repository and under [Releases](https://github.com/ghoshm21/lauschter/releases)).
 2. Copy it to your player or phone (USB file transfer, or straight into the `Download` folder).
 3. On the device, open the APK with a file manager (e.g. *Files by Google*). If asked, allow that app to *install unknown apps*.
 4. Tap **Install**, then **Open**.
-5. Allow access to your audio files, choose the folder that holds your audiobooks, and tap **Use this folder**.
+5. Choose the folder that holds your audiobooks:
+   - **Android 11 and newer** (most phones): tap **Choose folder**, pick your audiobook folder in Android's folder picker, tap **Use this folder**, then **Allow**.
+   - **Android 10 and older** (e.g. the FiiO M11S): allow access to your audio files, open your audiobook folder, and tap **Use this folder**.
 
-Requires Android 5.0 or newer. Tested on the FiiO M11S (Android 10).
+Requires Android 5.0 or newer. Tested on the FiiO M11S (Android 10) and on Android 13 and 16 phones and an Android 16 tablet (emulators).
 
 To update, install the newer APK over the old one; your bookmarks are kept.
+
+**What's new in 0.5.0:** support for modern phones (Android 11–16): folder access through Android's folder picker with no storage or media permission, edge-to-edge screens, layouts for tablets, and a themed app icon.
 
 ## How to arrange your audiobooks
 
@@ -79,9 +83,9 @@ Lauschter has no internet permission, no analytics and no accounts. It reads you
 
 | Permission | Why |
 |---|---|
-| Read audio files / storage | To find and play your audiobooks |
-| Read images | To show `cover.jpg` files from your folders |
-| Foreground service, wake lock, notifications | To keep playing with the screen off and show the player notification |
+| Access to the one folder you choose (Android 11+) | To find and play your audiobooks and show their `cover.jpg` files. No storage or media permission is needed. |
+| Read storage (Android 10 and older only) | Older Android versions have no folder picker, so the app reads your audio files this way |
+| Foreground service, wake lock, notifications | To keep playing with the screen off and show the player notification (Android 13+ asks once) |
 | View network state | Added by the media library; it can't send or receive data |
 
 ## About

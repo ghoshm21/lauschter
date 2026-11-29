@@ -31,6 +31,26 @@ Point it at a folder of audiobooks. It shows your categories and stories with th
 
 ## Download and install
 
+### Which APK for which Android version
+
+**One APK works on every device:** take the latest version (0.5.0), whether you have an audio player or a phone. It picks the right way to read your folder by itself.
+
+| Your device | Android version | APK to install |
+|---|---|---|
+| Digital audio players (e.g. FiiO M11S), older phones | Android 5.0 – 10 | [Lauschter-0.5.0.apk](https://github.com/ghoshm21/lauschter/raw/main/apk/Lauschter-0.5.0.apk) |
+| Modern phones and tablets | Android 11 – 16 | [Lauschter-0.5.0.apk](https://github.com/ghoshm21/lauschter/raw/main/apk/Lauschter-0.5.0.apk) (the same file) |
+
+### All versions
+
+| Version | Released | APK (download) | Size | Works on | Tested on | Notes |
+|---|---|---|---|---|---|---|
+| **0.5.0** (latest) | 2026-11-29 | [Lauschter-0.5.0.apk](https://github.com/ghoshm21/lauschter/releases/download/v0.5.0/Lauschter-0.5.0.apk) | 10.5 MB | Android 5.0 – 16 | FiiO M11S (Android 10); Android 13 and 16 phones and an Android 16 tablet (emulators) | Modern phones: Android's folder picker, no storage permission, tablet layouts. Recommended for everyone. |
+| 0.4.0 | 2026-11-21 | [Lauschter-0.4.0.apk](https://github.com/ghoshm21/lauschter/releases/download/v0.4.0/Lauschter-0.4.0.apk) | 9.2 MB | Android 5.0 – 10 | FiiO M11S (Android 10) | First public release. Made for audio players; not meant for Android 11+ phones. |
+
+Installing a newer version over an older one keeps your bookmarks. Release notes and checksums are under [Releases](https://github.com/ghoshm21/lauschter/releases).
+
+### Install
+
 1. Download the APK: **[Lauschter-0.5.0.apk](https://github.com/ghoshm21/lauschter/raw/main/apk/Lauschter-0.5.0.apk)** (it's also in the [`apk`](apk) folder of this repository and under [Releases](https://github.com/ghoshm21/lauschter/releases)).
 2. Copy it to your player or phone (USB file transfer, or straight into the `Download` folder).
 3. On the device, open the APK with a file manager (e.g. *Files by Google*). If asked, allow that app to *install unknown apps*.

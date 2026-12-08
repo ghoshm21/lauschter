@@ -1,0 +1,4 @@
+<!-- Android 7 and older: the original round icon. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_launcher" />
+</layer-list>

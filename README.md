@@ -99,7 +99,7 @@ Audiobooks/                         ← choose this folder in the app
 
 ## Privacy
 
-Lauschter has no internet permission, no analytics and no accounts. It reads your audio files and remembers your place in each story, all on the device.
+Lauschter has no internet permission, no analytics and no accounts. The source code is open, so you can check. It reads your audio files and remembers your place in each story, all on the device.
 
 | Permission | Why |
 |---|---|
@@ -107,6 +107,43 @@ Lauschter has no internet permission, no analytics and no accounts. It reads you
 | Read storage (Android 10 and older only) | Older Android versions have no folder picker, so the app reads your audio files this way |
 | Foreground service, wake lock, notifications | To keep playing with the screen off and show the player notification (Android 13+ asks once) |
 | View network state | Added by the media library; it can't send or receive data |
+
+## Source code
+
+Lauschter is open source. The full app source is in this repository:
+
+| Path | What |
+|---|---|
+| `app/src/main` | The app: Kotlin, Jetpack Compose, Media3 (ExoPlayer + MediaSession) |
+| `app/src/test` | Unit tests: folder rules, titles, search, covers, folder-picker paths, sleep timer |
+| `docs/ARCHITECTURE.md` | How the app is put together |
+| `tools/` | Emulator helper, demo and test library generators, UI test helpers |
+| `apk/` | The latest signed APK |
+
+### Build it yourself
+
+You need JDK 17 or newer and the Android SDK (platform 36). Point `ANDROID_HOME` at the SDK (or create `local.properties` with `sdk.dir=…`), then:
+
+```bash
+./gradlew assembleDebug              # app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest          # unit tests
+./gradlew lintDebug
+```
+
+Without a signing key, `assembleRelease` signs with the debug key. Your own build can't be installed over the official APK (different signature): uninstall the official app first, which also removes its bookmarks.
+
+### Try it with a demo library
+
+```bash
+tools/make-demo-library.sh /tmp/Lauschter-Demo   # public-domain titles with generated covers and audio (needs ffmpeg and the Noto Serif font)
+adb push /tmp/Lauschter-Demo /sdcard/
+```
+
+Then open the app and choose the `Lauschter-Demo` folder. `tools/make-sample-library.sh` makes a library full of edge cases (CD folders, WMA, M4B). An Android 10 emulator similar to the FiiO M11S is described in `tools/avd/FiiO_M11S-config.ini`.
+
+### Contributing
+
+Bug reports and ideas are welcome as [issues](https://github.com/ghoshm21/lauschter/issues). Please include your device, Android version and how your folders are arranged.
 
 ## About
 
